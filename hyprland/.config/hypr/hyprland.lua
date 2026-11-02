@@ -421,7 +421,8 @@ float = true
 
 hl.window_rule({
 match = {class = "org.pulseaudio.pavucontrol"},
-float = true
+float = true,
+size = {750,500}
 })
 
 hl.window_rule({
