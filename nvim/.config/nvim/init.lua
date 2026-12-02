@@ -6,6 +6,7 @@ vim.opt.smartindent = true    -- set smartindent
 vim.opt.hlsearch = true       -- set hlsearch
 vim.opt.cursorline = true       -- set hlsearch
 vim.opt.showmatch = true       -- set hlsearch
+vim.opt.autochdir = true
 vim.cmd("syntax on")
 
 vim.keymap.set('i', '(', '()<Left>')
@@ -13,6 +14,7 @@ vim.keymap.set('i', '[', '[]<Left>')
 vim.keymap.set('i', '{', '{}<Left>')
 --vim.keymap.set('i', '"', '""<Left>')
 vim.g.mapleader = " "      -- Sets the Spacebar as your custom shortcut prefix
+
 
 -- -- -- -- 
 -- 1. Hide the big top banner (press 'I' inside netrw to toggle it back)
