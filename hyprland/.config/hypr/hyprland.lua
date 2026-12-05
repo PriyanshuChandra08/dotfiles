@@ -116,8 +116,8 @@ hl.config({
     decoration = {
         rounding       = 8,
         rounding_power = 2,
-	-- dim_inactive = true,
-	-- dim_strength = 0.2,  -- Value between 0.0 and 1.0 (how much to dim the inactive windows)
+	   dim_inactive = true,
+	   dim_strength = 0.2,  -- Value between 0.0 and 1.0 (how much to dim the inactive windows)
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.00,
@@ -132,8 +132,8 @@ hl.config({
 
         blur = {
             enabled   = true,
-            size      = 3,
-            passes    = 3,
+            size      = 6,
+            passes    = 2,
             vibrancy  = 0.1696,
 	    xray = false              -- Prevents rendering blur beneath floating windows
         },
@@ -156,15 +156,16 @@ hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1} 
 hl.curve( "overshoot",     { type = "bezier", points = { {0.5, 0.9}, {0.1, 1.1} } } )
 
 -- Default springs
-hl.curve("easy",           { type = "spring", mass = 2.500, stiffness = 71.2633, dampening = 15.8273644 })
+--hl.curve("easy",           { type = "spring", mass = 2.500, stiffness = 71.2633, dampening = 15.8273644 })
+hl.curve("easy",          { type = "spring", mass = 1.0900, stiffness = 170.2633, dampening = 18.8273644 })
 hl.curve( "rubber",        { type = "spring", mass = 1.000, stiffness = 70.0000, dampening = 10.0000000 } )
-hl.curve("easy2",          { type = "spring", mass = 1.0900, stiffness = 170.2633, dampening = 15.8273644 })
+hl.curve("easy2",          { type = "spring", mass = 0.670, stiffness = 170.2633, dampening = 15.8273644 })
 
 hl.animation({ leaf = "global"         , enabled = true,  speed = 10    , bezier = "default" })
 hl.animation({ leaf = "border"         , enabled = true,  speed = 5.39  , bezier = "easeOutQuint" })
 hl.animation({ leaf = "windows"        , enabled = true,  speed = 4.79  , bezier = "overshoot" })
-hl.animation({ leaf = "windowsIn"      , enabled = true,  speed = 4.10  , spring = "easy2",         style = "popin 50%" })
-hl.animation({ leaf = "windowsOut"     , enabled = true,  speed = 4.49  , spring = "easy2",       style = "popin 50%" })
+hl.animation({ leaf = "windowsIn"      , enabled = true,  speed = 4.10  , spring = "easy",         style = "popin 50%" })
+hl.animation({ leaf = "windowsOut"     , enabled = true,  speed = 4.49  , spring = "easy",       style = "popin 50%" })
 hl.animation({ leaf = "fadeIn"         , enabled = true,  speed = 1.73  , bezier = "almostLinear" })
 hl.animation({ leaf = "fadeOut"        , enabled = true,  speed = 1.46  , bezier = "almostLinear" })
 hl.animation({ leaf = "fade"           , enabled = true,  speed = 3.03  , bezier = "quick" })
@@ -174,8 +175,8 @@ hl.animation({ leaf = "layersOut"      , enabled = true,  speed = 1.50  , bezier
 hl.animation({ leaf = "fadeLayersIn"   , enabled = true,  speed = 1.79  , bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut"  , enabled = true,  speed = 1.39  , bezier = "almostLinear" })
 hl.animation({ leaf = "workspaces"     , enabled = true,  speed = 5.00  , spring = "easy2", style = "slidefade 100%" })
-hl.animation({ leaf = "workspacesIn"   , enabled = true,  speed = 5.00  , spring = "easy2", style = "slidefade 100%" })
-hl.animation({ leaf = "workspacesOut"  , enabled = true,  speed = 5.00  , spring = "easy2", style = "slidefade 100%" })
+hl.animation({ leaf = "workspacesIn"   , enabled = true,  speed = 2.00  , spring = "easy2", style = "slidefade 100%" })
+hl.animation({ leaf = "workspacesOut"  , enabled = true,  speed = 2.00  , spring = "easy2", style = "slidefade 100%" })
 hl.animation({ leaf = "zoomFactor"     , enabled = true,  speed = 7.00  , bezier = "quick" }) --Thala for reason
 
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
@@ -250,7 +251,7 @@ hl.config({
             natural_scroll = true,
 	    tap_to_click = false,
             disable_while_typing = false,
-	  --clickfinger_behavior = true,
+	    clickfinger_behavior = true,
             scroll_factor = 0.7 --Thala For reason
         },
     },
