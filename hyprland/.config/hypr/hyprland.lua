@@ -47,6 +47,7 @@ local browser        = "firefox"
 --
 hl.on("hyprland.start", function () 
 	hl.exec_cmd("ulauncher --hide-window") -- Autostart the Ulauncher background daemon
+	hl.exec_cmd("kdeconnect-cli") -- Autostart the Ulauncher background daemon
 	hl.exec_cmd("swayosd-server & ")
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("awww-daemon")
