@@ -49,6 +49,7 @@ hl.on("hyprland.start", function ()
 	hl.exec_cmd("ulauncher --hide-window") -- Autostart the Ulauncher background daemon
 	hl.exec_cmd("kdeconnect-cli") -- Autostart the Ulauncher background daemon
 	hl.exec_cmd("swayosd-server & ")
+	hl.exec_cmd("kitty peaclock", { workspace = "2 silent" })
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("awww-daemon")
 	hl.exec_cmd("nm-applet & blueman-applet &")
@@ -273,6 +274,12 @@ hl.device({
 })
 
 
+hl.device({
+    name        = "etps/2-elantech-touchpad",
+    enabled = true;
+})
+
+
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
@@ -434,3 +441,8 @@ border_size = 0;
 float = true
 })
 
+hl.window_rule({
+match = {class = "org.gnome.clocks"},
+float = true,
+size = {360,380};
+})
