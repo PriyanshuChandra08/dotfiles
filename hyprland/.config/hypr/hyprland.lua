@@ -19,7 +19,10 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
+    transform = 0, -- 0=normal, 1=90, 2=180, 3=270, 4=flipped, 5=flip+90, 6=flip+180,7=flip+270
     scale    = "auto",
+    vrr = 1, -- 2 for fullscreen only, 3 for fullscreen/video-games
+    cm = "auto", -- color management
     icc = "/usr/share/color/icc/colord/Rec709.icc"
 })
 
@@ -49,7 +52,7 @@ hl.on("hyprland.start", function ()
 	hl.exec_cmd("ulauncher --hide-window") -- Autostart the Ulauncher background daemon
 	hl.exec_cmd("kdeconnect-cli") -- Autostart the Ulauncher background daemon
 	hl.exec_cmd("swayosd-server & ")
-	hl.exec_cmd("kitty peaclock", { workspace = "2 silent" })
+	hl.exec_cmd("gnome-clocks", { workspace = "2 silent" })
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("awww-daemon")
 	hl.exec_cmd("nm-applet & blueman-applet &")
