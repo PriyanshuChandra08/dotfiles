@@ -35,5 +35,5 @@ highlight Normal ctermbg=NONE guibg=NONE
 
 " Change line numbers using a hex code (requires termguicolors)
 set termguicolors
-highlight LineNr guifg=#5c6370
+highlight LineNr guifg=#4c5360
 
