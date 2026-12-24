@@ -1,3 +1,8 @@
+" ~~Keybind~~
+" Set Space as the leader key
+let mapleader = " "
+noremap <leader>e :Lexplore<CR>
+
 " ~~Appearance~~
 set number
 syntax on
@@ -20,4 +25,15 @@ set smartindent         " Be smart about code blocks (e.g., after '{')
 set expandtab           " Use spaces instead of tabs (best for Python/JS)
 set shiftwidth=4        " Number of spaces for each auto-indent step
 set tabstop=4           " Number of spaces a <Tab> represents
+
+colorscheme industry
+" Change comments to light blue and italic
+highlight Comment ctermfg=lightblue cterm=italic
+
+" Make the background transparent (uses your terminal's background)
+highlight Normal ctermbg=NONE guibg=NONE
+
+" Change line numbers using a hex code (requires termguicolors)
+set termguicolors
+highlight LineNr guifg=#5c6370
 
